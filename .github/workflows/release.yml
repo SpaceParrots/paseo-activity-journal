@@ -1,0 +1,38 @@
+# Versions and releases. Every push to main updates one pull request with the next version
+# (package.json, package-lock.json) and CHANGELOG.md, taken from the Conventional Commit messages.
+# Merging that pull request tags the version, publishes the GitHub release and then the npm package.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    concurrency: release-please
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+  # Called from here because a release made with the workflow's own token starts no other workflow.
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/publish.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag }}
+    secrets: inherit

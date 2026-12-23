@@ -21,6 +21,7 @@ Or from npm or straight from GitHub:
 ```sh
 paseo plugin add npm:@spaceparrots/paseo-activity-journal
 paseo plugin add git:SpaceParrots/paseo-activity-journal
+paseo plugin add git:SpaceParrots/paseo-activity-journal --ref v1.0.0   # a fixed release
 ```
 
 Plugins must be enabled on the daemon (Settings → Plugins → Enable plugins). Check that it runs with `paseo plugin ls`; it should report `running`. It needs Paseo 0.15.2 or later and runs on Linux, macOS and Windows.
@@ -116,7 +117,7 @@ The code is split as Paseo requires:
 
 `npm run gen:schema` rewrites `schema/journal-line.v1.schema.json` after a change to the line schema (a test fails until you do). `scripts/screenshots.sh` renders the listing screenshots in `assets/` from `scripts/screenshots/mock.html`.
 
-Releases are published to npm by `.github/workflows/publish.yml` when a GitHub release `vX.Y.Z` is published. [PUBLISHING.md](PUBLISHING.md) describes the registry listing.
+Versions and the changelog come from Release Please, so commit messages must be [Conventional Commits](https://www.conventionalcommits.org) (`fix:`, `feat:`, `feat!:`). Merging its release pull request tags the version, publishes the GitHub release and the npm package. [PUBLISHING.md](PUBLISHING.md) has the details and the registry listing.
 
 ## License
 

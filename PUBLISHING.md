@@ -4,30 +4,26 @@ How a release reaches npm and the Paseo plugin registry ([paseo.sh/plugins](http
 
 ## Once
 
-1. Create the public repository `SpaceParrots/paseo-activity-journal` and push `main`.
-2. On npm, make sure the scope `@spaceparrots` exists and you may publish to it.
-3. Add an npm automation token of that scope as the repository secret `NPM_TOKEN`.
+1. On npm, make sure the scope `@spaceparrots` exists and you may publish to it.
+2. Add an npm automation token of that scope as the repository secret `NPM_TOKEN`.
+3. Repository settings → Actions → General: allow GitHub Actions to create pull requests (Release Please needs it).
+4. After the first release (1.0.0) is out, remove `"release-as": "1.0.0"` from `release-please-config.json`.
 
 ## Each release
 
-1. Raise `version` in `package.json` (and run `npm install --package-lock-only --ignore-scripts`).
-2. If the plugin now uses a newer Paseo API, raise `requirements.paseo` in `paseo-plugin.json` to the release the Paseo reference names.
-3. Check locally:
+Versions come from [Release Please](https://github.com/googleapis/release-please) (`.github/workflows/release.yml`), so commit messages on `main` must be [Conventional Commits](https://www.conventionalcommits.org): `fix:` makes a patch, `feat:` a minor and `feat!:` or a `BREAKING CHANGE:` footer a major version. Never edit `version`, `CHANGELOG.md` or `.release-please-manifest.json` by hand.
 
-   ```sh
-   npm run check
-   npm pack --dry-run --ignore-scripts   # must list paseo-plugin.json, OVERVIEW.md, assets/, index.*, client/, server/, shared/
-   ```
-
-4. Commit, tag `vX.Y.Z`, push, and publish a GitHub release for the tag. `.github/workflows/publish.yml` checks that tag and version match and publishes to npm with provenance.
-5. Try the published package on a daemon:
+1. If the plugin now uses a newer Paseo API, raise `requirements.paseo` in `paseo-plugin.json` to the release the Paseo reference names.
+2. Push to `main`. Release Please keeps one pull request open with the next version and the changelog.
+3. Merge that pull request when you want to release. The workflow tags `vX.Y.Z`, publishes the GitHub release and calls `.github/workflows/publish.yml`, which checks that tag and version match, runs the checks and publishes to npm with provenance. A failed publish can be repeated from the Actions tab (Publish → Run workflow, with the tag).
+4. Try the published package on a daemon:
 
    ```sh
    paseo plugin add npm:@spaceparrots/paseo-activity-journal@X.Y.Z
    paseo plugin ls     # paseo-activity-journal: running, no error
    ```
 
-Once listed, the registry opens update pull requests for new npm releases by itself.
+Once listed, the registry opens update pull requests for new npm releases by itself. Git installs follow `main` or the `--ref` they were given.
 
 ## First registry submission
 

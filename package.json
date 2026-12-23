@@ -25,6 +25,7 @@
     "OVERVIEW.md",
     "README.md",
     "LICENSE",
+    "CHANGELOG.md",
     "index.server.ts",
     "index.client.tsx",
     "client/",
