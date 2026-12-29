@@ -280,7 +280,8 @@ export function Columns({
         {labels.map((label, index) => (
           <View key={index} style={{ flex: 1, overflow: "visible" }}>
             {label ? (
-              <Text numberOfLines={1} style={{ ...muted, width: 40 }}>
+              // Wider than its column on purpose. React Native Web caps one-line text at 100% of the parent without maxWidth.
+              <Text numberOfLines={1} style={{ ...muted, width: 40, maxWidth: 40 }}>
                 {label}
               </Text>
             ) : null}
