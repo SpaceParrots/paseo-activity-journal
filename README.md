@@ -2,6 +2,7 @@
 
 A [Paseo](https://paseo.sh) plugin that writes down what you and your agents do, in plain files on the host where it happens, and shows it as an activity calendar with statistics.
 
+Built and maintained by [SpaceParrots](https://spaceparrots.de).
 ![Activity screen in Paseo: totals for prompts, agent turns, agent time, focus time, active days and streak, above a one-year activity calendar with one coloured dot per day](assets/screenshot-activity.png)
 
 <sub>All screenshots show the plugin in Paseo with made-up sample data.</sub>
