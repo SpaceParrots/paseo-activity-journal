@@ -4,8 +4,7 @@
   "packages": {
     ".": {
       "release-type": "node",
-      "package-name": "@spaceparrots/paseo-activity-journal",
-      "release-as": "1.0.0"
+      "package-name": "@spaceparrots/paseo-activity-journal"
     }
   }
 }

@@ -7,7 +7,6 @@ How a release reaches npm and the Paseo plugin registry ([paseo.sh/plugins](http
 1. On npm, make sure the scope `@spaceparrots` exists and you may publish to it.
 2. Add an npm automation token of that scope as the repository secret `NPM_TOKEN`.
 3. Repository settings → Actions → General: allow GitHub Actions to create pull requests (Release Please needs it).
-4. After the first release (1.0.0) is out, remove `"release-as": "1.0.0"` from `release-please-config.json`.
 
 ## Each release
 
