@@ -1,7 +1,7 @@
 {
   "name": "@spaceparrots/paseo-activity-journal",
   "version": "1.0.0",
-  "description": "Paseo plugin that keeps a local JSON Lines journal of agent turns, human prompts, permissions, workspaces and focus periods, with an activity calendar, statistics, retention and detail settings.",
+  "description": "Keeps a journal of your prompts, agent turns and focus time in plain files on each host, with an activity calendar and statistics.",
   "keywords": [
     "paseo",
     "paseo-plugin",
