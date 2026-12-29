@@ -48,17 +48,47 @@ A bot then opens a review pull request. The reviewer reads the package without r
 | --------------- | ------------------------------------------------------------- |
 | Name            | `paseo-plugin.json` → `name`                                  |
 | Short text      | `paseo-plugin.json` → `description` and `package.json` → `description` |
-| Listing page    | `OVERVIEW.md` (no install commands: the validator rejects them) |
+| Listing page    | `OVERVIEW.md` (no install commands: the validator rejects them; plain facts, no marketing) |
 | Icon            | `assets/icon.png`, 256 × 256 PNG, drawn by `scripts/make-icon.py` |
 | Screenshots     | `paseo-plugin.json` → `media` (required: the plugin has screens) |
 
-The registry requires at least one screenshot of the current interface for plugins with screens. `paseo-plugin.json` → `media` lists two **placeholders**, so the listing has images from the first submission:
+The registry requires at least one screenshot of the current interface for plugins with screens. `paseo-plugin.json` → `media` lists four, and `README.md` shows the same files:
 
-| File | Shows |
-| --- | --- |
-| `assets/screenshot-activity.png` (2000 × 1550, first, so the card thumbnail) | Activity screen: tiles, activity calendar, last 30 days, time of day, projects |
-| `assets/screenshot-settings.png` (2000 × 1563) | Settings → Plugins → Activity journal |
+| File | Shows | Window, scale |
+| --- | --- | --- |
+| `assets/screenshot-activity.png` (first, so the card thumbnail) | Activity screen: totals, activity calendar with a selected day, last 30 days | 1440 × 900, 1.5 |
+| `assets/screenshot-charts.png` | Activity screen, scrolled to the end: charts, projects, agents, focus, journal folder | 1720 × 900, 1.25 |
+| `assets/screenshot-focus.png` | `/focus` in the composer of a workspace | 1200 × 620, 1.5 |
+| `assets/screenshot-settings.png` | Settings → Plugins → Activity journal | 1280 × 1260, 1.25 |
 
-They are rendered from a static mock with made-up data (`scripts/screenshots/mock.html`) by `scripts/screenshots.sh` (needs Chrome or Chromium; pass its path as the first argument). The mock copies the look of the Paseo desktop app in its dark theme (colours sampled from real captures) and the plugin's layout and colour logic, but it is not a capture of the app: replace the files with real screenshots as soon as you can, keeping the names so `media` stays valid. For a real capture, set the app to English (Settings → Language), use sample projects without private names, and hide host names you do not want to publish.
+They are captures of the Paseo web app with made-up data. Take them again when the interface or the description in `paseo-plugin.json` changes, on a second daemon so that no private data gets in:
 
-Formats: PNG, JPG, WebP, GIF, MP4 or WebM. The first image is the card thumbnail.
+1. Fill an empty Paseo home with sample data, in a folder whose path may be public (the Activity screen shows it):
+
+   ```sh
+   node scripts/sample-journal.ts /tmp/demo/.paseo/activity-journal /tmp/demo/projects
+   ```
+
+2. Write `/tmp/demo/.paseo/config.json`:
+
+   ```json
+   {
+     "version": 1,
+     "daemon": { "listen": "127.0.0.1:6899", "relay": { "enabled": false } },
+     "pluginsEnabled": true,
+     "features": { "webUi": { "enabled": true } }
+   }
+   ```
+
+   If the page stays empty, set `features.webUi.distDir` to the `app-dist` folder in the resources of the Paseo desktop app.
+3. Start it and install the working copy:
+
+   ```sh
+   paseo daemon start --home /tmp/demo/.paseo
+   paseo plugin add "$PWD" --home /tmp/demo/.paseo
+   ```
+
+4. Open <http://127.0.0.1:6899> in a private window, allow the plugin, choose the dark theme and English, and rename the host (it starts with the name of your machine). Add a sample project for the `/focus` picture.
+5. Afterwards run `paseo daemon stop --home /tmp/demo/.paseo` and delete the folder.
+
+Formats: PNG, JPG, WebP, GIF, MP4 or WebM. SVG is not accepted.

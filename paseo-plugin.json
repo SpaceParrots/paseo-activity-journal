@@ -1,10 +1,12 @@
 {
   "id": "paseo-activity-journal",
   "name": "Activity journal",
-  "description": "Local journal of agent turns, your prompts and focus periods, with an activity calendar and statistics.",
+  "description": "Keeps a journal of your prompts, agent turns and focus time in plain files on each host, with an activity calendar and statistics.",
   "icon": "assets/icon.png",
   "media": [
     "assets/screenshot-activity.png",
+    "assets/screenshot-charts.png",
+    "assets/screenshot-focus.png",
     "assets/screenshot-settings.png"
   ],
   "requirements": {
